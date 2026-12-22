@@ -1,0 +1,123 @@
+# Release, step 1 of 2: bump the version, prove it builds and passes, then open a PR.
+#
+# If this fails, fix main and run it again: it reuses the same version. Merging the
+# PR drafts a GitHub release for that commit; publishing the draft tags it and starts
+# release.yml. The tag therefore contains the version it names.
+---
+name: Prepare Release
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, or 'auto' for the unpublished or next version
+        default: auto
+        required: true
+      allow_unpublished:
+        description: Abandon an earlier version that never reached PyPI
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    name: Bump
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Push the version bump branch.
+    outputs:
+      branch: ${{ steps.bump.outputs.branch }}
+      commit_sha: ${{ steps.bump.outputs.commit_sha }}
+      version: ${{ steps.bump.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - name: Sync dependencies
+        run: uv sync --frozen --group dev
+      # --no-skip-ci: merging a [skip ci] commit would skip the draft release.
+      - name: Bump version and push branch
+        id: bump
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          ABANDON: ${{ inputs.allow_unpublished && '--allow-unpublished' || '' }}
+        run: >-
+          uv run --no-sync kaclm release-bump --version "$VERSION" --base main
+          --check-pypi whats-that-code --no-skip-ci --github-output --yes $ABANDON
+
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    needs: bump
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.bump.outputs.commit_sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - name: Sync dependencies
+        run: uv sync --frozen --group dev
+      - name: Build
+        run: uv build --no-sources
+      - name: Verify versions agree
+        env:
+          VERSION: ${{ needs.bump.outputs.version }}
+        run: uv run --no-sync kaclm release-verify --version "$VERSION" --dist dist
+      - name: Validate distribution metadata
+        run: uvx --from 'twine>=7' twine check --strict dist/*
+      - name: Install dependencies
+        run: uv sync --all-extras
+      - name: Run quality gates
+        run: uv run make check-ci
+
+  pull-request:
+    name: Open pull request
+    runs-on: ubuntu-latest
+    needs: [bump, check]
+    # The branch is main itself when the version was already prepared.
+    if: needs.bump.outputs.branch != 'main'
+    permissions:
+      contents: read
+      pull-requests: write # Open the release PR.
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - name: Sync dependencies
+        run: uv sync --frozen --group dev
+      - name: Open release PR
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.bump.outputs.branch }}
+          VERSION: ${{ needs.bump.outputs.version }}
+        run: >-
+          uv run --no-sync kaclm github-pr --repository "$GITHUB_REPOSITORY"
+          --head "$BRANCH" --base main --no-skip-ci
+          --title "chore: release $VERSION"
+          --body "Bumps to $VERSION; tests and builds passed in Prepare Release, so checks waiting for approval here are optional. After merging, publish the draft GitHub release to tag this version and upload it."
