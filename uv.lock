@@ -2002,7 +2002,7 @@ wheels = [
 
 [[package]]
 name = "keepachangelog-manager-fork"
-version = "6.11.1"
+version = "6.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "inquirer" },
@@ -2013,9 +2013,9 @@ dependencies = [
     { name = "tomlkit" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/42/4c/168a564e515ab3119a6253f317941d034ab9c2b8a586c11d62f65419b6a1/keepachangelog_manager_fork-6.11.1.tar.gz", hash = "sha256:ff2a05cc0d47258c3655847063e24e9d4b3f836f5a3684bdcede3defd1d64147", size = 1419978, upload-time = "2026-12-22T19:53:58.906Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9b/dc/9c3b658b42fc03dfdcbab1bd2f02fc4e51d256b34237b60d07c03b793a35/keepachangelog_manager_fork-6.12.0.tar.gz", hash = "sha256:5bab8e63dda9a9f1a85dcac0c9c62bf2c975bcc35ac955cc2fc5e06270f485db", size = 1414645, upload-time = "2026-12-22T21:10:43.34Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b9/40/5902a256a164f9e9b4997e971e37b6f88a021f5fb51e30d56ad9c2f6d683/keepachangelog_manager_fork-6.11.1-py3-none-any.whl", hash = "sha256:9fcf041a801ed20ca425278a803a169f698fc26bc5c34e80252761be4837247c", size = 239866, upload-time = "2026-12-22T19:53:57.256Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/52/7ab6b7f200ff07ccbae34ebf0c932a0c4857ad0603a9b2d6366974072fd0/keepachangelog_manager_fork-6.12.0-py3-none-any.whl", hash = "sha256:437f52f4588f0f5d435a1811c4018dcbf498c200cf95eeb475639548d6e00967", size = 239879, upload-time = "2026-12-22T21:10:42.193Z" },
 ]
 
 [[package]]
