@@ -57,7 +57,7 @@ jobs:
           ABANDON: ${{ inputs.allow_unpublished && '--allow-unpublished' || '' }}
         run: >-
           uv run --no-sync kaclm release-bump --version "$VERSION" --base main
-          --check-pypi whats-that-code --no-skip-ci --github-output --yes $ABANDON
+          --check-pypi whats-that-code --no-skip-ci --github-output --yes ${ABANDON:+"$ABANDON"}
 
   check:
     name: Check
