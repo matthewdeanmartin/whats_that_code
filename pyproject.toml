@@ -28,18 +28,16 @@ dependencies = [
     # detector's hottest path. Results are identical to stdlib `re`; the code keeps
     # a defensive `re` fallback (whats_that_code/regex_based.py) so an install on a
     # platform without a re2 wheel still works, just slower.
-    # google-re2 has no cp315 wheel and its sdist fails to build on Windows
-    # (missing absl headers). regex_based.py already degrades to stdlib `re`
-    # with identical results (see test_regex_fast_parity.py), so gate it rather
-    # than drop it: <3.15 keeps the fast path, 3.15+ uses the `re` fallback until
-    # a wheel lands.
-    "google-re2>=1.1.0; python_version < '3.15'",
+    # google-re2's cp315 macOS wheels need macOS 15+, and its sdist is hard to
+    # build. regex_based.py degrades to stdlib `re` with identical results (see
+    # test_regex_fast_parity.py), so Macs on 3.15+ use that fallback.
+    "google-re2>=1.1.0; python_version < '3.15' or sys_platform != 'darwin'",
     # parser-based detection (spec/spec.md Phase 3). Opt-in via
     # Options(use_parsers=True): a clean parse is strong evidence for a language.
     # Without this extra the parser trick still works using only the stdlib validators
     # (python/json/xml/toml); installing it adds ~26 tree-sitter grammars.
-    "tree-sitter>=0.23; python_version < '3.15'",
-    "tree-sitter-language-pack>=1.0; python_version < '3.15'",
+    "tree-sitter>=0.23",
+    "tree-sitter-language-pack>=1.0",
 ]
 
 
@@ -117,8 +115,8 @@ dev = [
     "vulture>=2.11",
     # the optional [fast] extra, so tests exercise the tree-sitter parser path
     # (google-re2 is a core dependency now, so it is already present)
-    "tree-sitter>=0.23; python_version < '3.15'",
-    "tree-sitter-language-pack>=1.0; python_version < '3.15'",
+    "tree-sitter>=0.23",
+    "tree-sitter-language-pack>=1.0",
     "deadcode>=2.4.0",
     # API surface / doc checks
     "griffe>=1.0.0",

@@ -4917,12 +4917,12 @@ name = "whats-that-code"
 version = "0.4.0"
 source = { editable = "." }
 dependencies = [
-    { name = "google-re2", marker = "python_full_version < '3.15'" },
+    { name = "google-re2", marker = "python_full_version < '3.15' or sys_platform != 'darwin'" },
     { name = "lxml" },
     { name = "pygments" },
     { name = "pyrankvote" },
-    { name = "tree-sitter", marker = "python_full_version < '3.15'" },
-    { name = "tree-sitter-language-pack", marker = "python_full_version < '3.15'" },
+    { name = "tree-sitter" },
+    { name = "tree-sitter-language-pack" },
 ]
 
 [package.optional-dependencies]
@@ -4976,8 +4976,8 @@ dev = [
     { name = "ruff" },
     { name = "tox" },
     { name = "tox-uv" },
-    { name = "tree-sitter", marker = "python_full_version < '3.15'" },
-    { name = "tree-sitter-language-pack", marker = "python_full_version < '3.15'" },
+    { name = "tree-sitter" },
+    { name = "tree-sitter-language-pack" },
     { name = "troml-dev-status" },
     { name = "vulture" },
     { name = "yamlfix" },
@@ -4985,13 +4985,13 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "google-re2", marker = "python_full_version < '3.15'", specifier = ">=1.1.0" },
+    { name = "google-re2", marker = "python_full_version < '3.15' or sys_platform != 'darwin'", specifier = ">=1.1.0" },
     { name = "lxml", specifier = ">=5.0.0" },
     { name = "pygments", specifier = ">=2.20.0" },
     { name = "pyrankvote", specifier = ">=2.0.0" },
-    { name = "tree-sitter", marker = "python_full_version < '3.15'", specifier = ">=0.23" },
+    { name = "tree-sitter", specifier = ">=0.23" },
     { name = "tree-sitter", marker = "extra == 'parsers'", specifier = ">=0.23" },
-    { name = "tree-sitter-language-pack", marker = "python_full_version < '3.15'", specifier = ">=1.0" },
+    { name = "tree-sitter-language-pack", specifier = ">=1.0" },
     { name = "tree-sitter-language-pack", marker = "extra == 'parsers'", specifier = ">=1.0" },
 ]
 provides-extras = ["parsers"]
@@ -5041,8 +5041,8 @@ dev = [
     { name = "ruff", specifier = ">=0.12.0" },
     { name = "tox", specifier = ">=4.0" },
     { name = "tox-uv", specifier = ">=1.0" },
-    { name = "tree-sitter", marker = "python_full_version < '3.15'", specifier = ">=0.23" },
-    { name = "tree-sitter-language-pack", marker = "python_full_version < '3.15'", specifier = ">=1.0" },
+    { name = "tree-sitter", specifier = ">=0.23" },
+    { name = "tree-sitter-language-pack", specifier = ">=1.0" },
     { name = "troml-dev-status", specifier = ">=0.6.0" },
     { name = "vulture", specifier = ">=2.11" },
     { name = "yamlfix", specifier = ">=1.19.0" },

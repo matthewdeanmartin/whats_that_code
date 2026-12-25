@@ -340,11 +340,9 @@ publish-gha:
 # ── Python 3.15 trial environment ──────────────────────────
 
 # A *separate* venv so the normal .venv is never clobbered: `uv sync --python 3.15`
-# would replace it. google-re2 has no cp315 wheel (and its sdist will not build on
-# Windows), so the 3.15 env installs only the core deps + test tooling; regex_based
-# falls back to stdlib `re` with identical results, just slower.
-PY315        := 3.15.0rc2
-VENV315      := .venv315rc2
+# would replace it. It installs the core deps + test tooling only.
+PY315        := 3.15
+VENV315      := .venv315
 PY315_EXE    := $(VENV315)/Scripts/python.exe
 TEST315_DEPS := pytest pytest-cov pytest-xdist pytest-timeout pytest-mock pytest-randomly hypothesis
 

@@ -67,10 +67,8 @@ default, so existing callers are unaffected.
 guess_language_all_methods(go_source, options=Options(use_parsers=True))  # -> "go"
 ```
 
-On Python 3.15, the current source uses standard-library parser and regex fallbacks
-when native parser or `re2` wheels are unavailable. Detection for languages that
-rely on native grammars is reduced without them. Published 0.3.1 predates these
-source changes.
+On macOS with Python 3.15 or later, regex matching uses the standard library instead
+of `re2`. Results are the same, only slower.
 
 ## How it Works
 
