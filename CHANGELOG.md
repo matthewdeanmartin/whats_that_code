@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Requires Python 3.11 or newer; Python 3.10 is no longer supported.
 
+### Fixed
+- Parser-based detection works again with tree-sitter-language-pack 2. It was silently turned off, which made detection less accurate.
+
 ## [0.3.1] - 2026-07-05
 ### Fixed
 - Correctly detect dotenv examples, Makefiles and Make shebangs, Dockerfiles, MDX files, and `.dockerignore` files.

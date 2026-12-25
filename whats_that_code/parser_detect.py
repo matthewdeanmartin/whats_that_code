@@ -88,7 +88,9 @@ def _call(value):
 def _make_tree_sitter() -> Callable[[str, str], bool] | None:
     """Return a ``clean(label, code) -> bool`` closure, or None if unusable."""
     try:
-        from tree_sitter_language_pack import get_parser  # pylint: disable=import-outside-toplevel
+        # Version 2 of the language pack dropped get_parser; get_language works in both.
+        from tree_sitter import Parser  # pylint: disable=import-outside-toplevel
+        from tree_sitter_language_pack import get_language  # pylint: disable=import-outside-toplevel
     except ImportError:
         return None
 
@@ -101,7 +103,7 @@ def _make_tree_sitter() -> Callable[[str, str], bool] | None:
         parser = parsers.get(grammar)
         if parser is None:
             try:
-                parser = get_parser(grammar)
+                parser = Parser(get_language(grammar))
             except Exception:  # pylint: disable=broad-exception-caught  # pragma: no cover
                 return False
             parsers[grammar] = parser
