@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "tag": "v0.4.0",
+  "version": "0.4.0",
+  "base_sha": "71b1b07feec72216a3c85d90327e3a5776bfa24f",
+  "component": "default",
+  "repository": "matthewdeanmartin/whats_that_code",
+  "release_id": null,
+  "tag_sha": "",
+  "changelog": "CHANGELOG.md",
+  "version_files": [
+    "pyproject.toml",
+    "whats_that_code/_version.py",
+    "uv.lock"
+  ]
+}

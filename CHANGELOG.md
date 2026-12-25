@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.4.0] - 2026-12-25
 ### Added
 - Python 3.15 support.
 
@@ -57,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Forked from so_pip
 - Bringing this into existence as its own thing.
 
+[0.4.0]: https://github.com/matthewdeanmartin/whats_that_code/releases/tag/v0.4.0
 [0.2.0]: https://github.com/matthewdeanmartin/whats_that_code/compare/v0.1.11...v0.2.0
 [0.1.11]: https://github.com/matthewdeanmartin/whats_that_code/compare/v0.1.10...v0.1.11
 [0.1.10]: https://github.com/matthewdeanmartin/whats_that_code/compare/v0.1.7...v0.1.10
