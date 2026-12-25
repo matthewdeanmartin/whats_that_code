@@ -4,4 +4,4 @@ Starts at 0.1.0
 Increments to 0.1.1, etc on build
 """
 
-__version__ = "0.3.1"
+__version__ = "0.4.0"
