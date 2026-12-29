@@ -320,7 +320,7 @@ down=next(s for s in publish_steps if s.get('uses','').startswith('actions/downl
 assert up['with']['name']==down['with']['name']=='packages'; \
 assert up['with']['path']==down['with']['path']=='dist/'; \
 print('Artifact handoff OK:', up['uses'], '->', down['uses'])"
-	@uvx zizmor --no-progress --no-exit-codes .
+	@uvx zizmor --no-progress .
 
 gha-pin:
 	@echo "Pinning GitHub Actions to current commit SHAs"
