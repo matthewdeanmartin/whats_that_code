@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a23">
   <title>{{ .Site.Title }} — identify the language behind a snippet</title>
@@ -12,20 +14,11 @@
   <meta property="og:url" content="{{ .Site.BaseURL }}">
   <link rel="canonical" href="{{ .Site.BaseURL }}">
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
   {{ block "main" . }}{{ end }}
-  <script>
-    document.querySelectorAll('[data-copy]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        navigator.clipboard.writeText(button.dataset.copy).then(function () {
-          var label = button.querySelector('[data-copy-label]');
-          label.textContent = 'Copied';
-          window.setTimeout(function () { label.textContent = 'Copy'; }, 1800);
-        });
-      });
-    });
-  </script>
+  {{ $copy := resources.Get "js/copy.js" | minify | fingerprint }}
+  <script src="{{ $copy.RelPermalink }}" integrity="{{ $copy.Data.Integrity }}" defer></script>
 </body>
 </html>
